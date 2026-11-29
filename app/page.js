@@ -45,7 +45,6 @@ export default async function Home() {
             </div>
           </div>
           <div className="photo">
-            <b>DL</b>
             <Photo />
           </div>
         </section>
