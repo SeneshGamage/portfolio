@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Manrope } from "next/font/google";
 import BackToTop from "../components/BackToTop";
+import { GitHubIcon, LinkedInIcon } from "../components/Icons";
 
 const font = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "800"] });
 export const metadata = {
@@ -36,8 +37,8 @@ export default function RootLayout({ children }) {
           </nav>
         </header>
         <div className="rail" aria-label="Social links">
-          <a href={GH} aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/2b2f5a" alt="" /></a>
-          <a href={LI} aria-label="LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/2b2f5a" alt="" /></a>
+          <a href={GH} aria-label="GitHub"><GitHubIcon /></a>
+          <a href={LI} aria-label="LinkedIn"><LinkedInIcon /></a>
           <span />
         </div>
         <BackToTop />
