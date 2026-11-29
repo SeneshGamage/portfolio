@@ -1,4 +1,4 @@
-import { redis } from "../../../lib/redis";
+import { addReferral } from "../../../lib/store";
 import { sendMail } from "../../../lib/mail";
 export async function POST(req) {
   try {
@@ -16,8 +16,8 @@ export async function POST(req) {
     };
     if (!item.name || !item.designation || !item.company || !item.comment)
       return Response.json({ error: "Please fill in all fields." }, { status: 400 });
-    await redis.lpush("referrals", item);
-    try {
+    await addReferral(item);
+    if (process.env.MAIL_USER) try {
       const link = `${process.env.SITE_URL}/api/referral/approve?id=${item.id}&token=${process.env.ADMIN_TOKEN}`;
       await sendMail({
         subject: `New referral from ${item.name}`,
