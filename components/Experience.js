@@ -2,23 +2,23 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-// Edit these entries. Add as many as you like; the section grows automatically.
+// Edit these entries. Put logo files in public/logos/ and set the path (or leave "" for no logo).
 const ITEMS = [
-  { year: "20XX", when: "20XX - Today", org: "University of Colombo School of Computing", role: "BSc in Computer Science" },
-  { year: "20XX", when: "20XX - 20XX", org: "WSO2", role: "Site Reliability Engineering Intern" },
+  { year: "20XX", when: "20XX - Today", org: "University of Colombo School of Computing", role: "BSc in Computer Science", logo: "/logos/ucsc.png" },
+  { year: "20XX", when: "20XX - 20XX", org: "WSO2", role: "Site Reliability Engineering Intern", logo: "/logos/wso2.png" },
 ];
-const STEP = 230;
+const SEG = 600, RAD = 8;
 
 export default function Experience() {
   const box = useRef(null);
   const cv = useRef(null);
-  const [pts, setPts] = useState([]);
-  const [p, setP] = useState(0);
+  const [lay, setLay] = useState({ W: 0, H: 0, R: 46, mobile: false, pts: [] });
+  const [drawn, setDrawn] = useState(0);
   const [key, setKey] = useState(0);
-  const H = ITEMS.length * STEP + 120;
 
   useEffect(() => {
-    const on = () => setKey((k) => k + 1);
+    let t;
+    const on = () => { clearTimeout(t); t = setTimeout(() => setKey((k) => k + 1), 200); };
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
@@ -26,52 +26,69 @@ export default function Experience() {
   useEffect(() => {
     const el = box.current;
     const W = el.clientWidth;
-    const mobile = W < 700;
-    const cx = mobile ? 28 : W * 0.3;
-    const amp = mobile ? 10 : Math.min(120, W * 0.1);
+    const mobile = W < 760;
+    const vh = Math.max(window.innerHeight, 640); // one screen per entry
     const n = ITEMS.length;
+    const H = n * vh;
+    const R = mobile ? 15 : 46;
     const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2b2f5a";
 
-    const ctrl = [];
-    const k = n * 2 + 1;
-    for (let i = 0; i <= k; i++) ctrl.push(new THREE.Vector3(cx + Math.sin(i * 1.3) * amp, -(60 + ((H - 120) * i) / k), 0));
-    const curve = new THREE.CatmullRomCurve3(ctrl);
+    // Path: enters from the top, bends around each dot, leaves toward the next one.
+    const dotX = (i) => (mobile ? 32 : W * (i % 2 ? 0.42 : 0.48));
+    const bend = mobile ? 14 : W * 0.06;
+    const ctrl = [[dotX(0) - bend * 1.2, 0]];
+    ITEMS.forEach((_, i) => {
+      const s = i % 2 ? -1 : 1, x = dotX(i), y = (i + 0.5) * vh;
+      ctrl.push([x - s * bend, y - 0.36 * vh], [x, y], [x - s * bend * 0.9, y + 0.34 * vh]);
+    });
+    const curve = new THREE.CatmullRomCurve3(ctrl.map(([x, y]) => new THREE.Vector3(x, -y, 0)));
+
+    const ys = [];
+    for (let j = 0; j <= SEG; j++) ys.push(-curve.getPointAt(j / SEG).y);
+    const pts = ITEMS.map((_, i) => {
+      const y = (i + 0.5) * vh;
+      let j = 0;
+      while (j < SEG && ys[j] < y) j++;
+      return { x: dotX(i), y, j };
+    });
+    setLay({ W, H, R, mobile, pts });
 
     const renderer = new THREE.WebGLRenderer({ canvas: cv.current, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(W, H);
     const scene = new THREE.Scene();
     const cam = new THREE.OrthographicCamera(0, W, 0, -H, -10, 10);
-
-    const SEG = 300, RAD = 8;
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, 2.5, RAD, false), new THREE.MeshBasicMaterial({ color: ink }));
+    const mat = new THREE.MeshBasicMaterial({ color: ink });
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, mobile ? 2 : 2.5, RAD, false), mat);
     scene.add(tube);
-
-    const marks = ITEMS.map((_, i) => {
-      const t = (i + 0.5) / n;
-      const v = curve.getPointAt(t);
-      const m = new THREE.Mesh(new THREE.SphereGeometry(13, 28, 28), new THREE.MeshBasicMaterial({ color: ink }));
-      m.position.copy(v);
+    const dotGeo = new THREE.CircleGeometry(R, 56);
+    const dots = pts.map((o) => {
+      const m = new THREE.Mesh(dotGeo, mat);
+      m.position.set(o.x, -o.y, 0);
       m.scale.setScalar(0.001);
       scene.add(m);
-      return { m, t, y: -v.y, x: v.x };
+      return m;
     });
-    setPts(marks.map(({ t, x, y }) => ({ t, x, y })));
 
-    let prog = 0, raf;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let target = 0, cur = 0, raf;
     const read = () => {
       const r = el.getBoundingClientRect();
-      prog = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top - 60) / (H - 120)));
-      setP(prog);
+      const yDraw = window.innerHeight * 0.62 - r.top;
+      let j = 0;
+      while (j < SEG && ys[j] < yDraw) j++;
+      target = j;
+      setDrawn(j);
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
 
     const loop = () => {
-      tube.geometry.setDrawRange(0, Math.floor(prog * SEG) * RAD * 6);
-      marks.forEach((o) => {
-        const target = prog >= o.t - 0.02 ? 1 : 0.001;
-        o.m.scale.setScalar(o.m.scale.x + (target - o.m.scale.x) * 0.15);
+      cur = still ? target : cur + (target - cur) * 0.18;
+      tube.geometry.setDrawRange(0, Math.round(cur) * RAD * 6);
+      dots.forEach((m, i) => {
+        const goal = cur >= pts[i].j ? 1 : 0.001;
+        m.scale.setScalar(still ? goal : m.scale.x + (goal - m.scale.x) * 0.16);
       });
       renderer.render(scene, cam);
       raf = requestAnimationFrame(loop);
@@ -83,24 +100,33 @@ export default function Experience() {
       window.removeEventListener("scroll", read);
       renderer.dispose();
       tube.geometry.dispose();
+      dotGeo.dispose();
+      mat.dispose();
     };
-  }, [key, H]);
+  }, [key]);
 
+  const { W, H, R, mobile, pts } = lay;
   return (
-    <div ref={box} className="xp" style={{ height: H }}>
+    <div ref={box} className="xp" style={{ height: H || ITEMS.length * 720 }}>
       <canvas ref={cv} className="xp-canvas" />
-      {pts.map((o, i) => (
-        <div key={i} className={`xp-item ${p >= o.t - 0.02 ? "in" : ""}`} style={{ top: o.y - 26, left: o.x + 34 }}>
-          <small>{ITEMS[i].year} | {ITEMS[i].when}</small>
-          <b>{ITEMS[i].role}</b>
-          <span>{ITEMS[i].org}</span>
-        </div>
-      ))}
-      {pts.map((o, i) => (
-        <div key={"y" + i} className={`xp-bigyear ${p >= o.t - 0.02 ? "in" : ""}`} style={{ top: o.y - 22, right: `calc(100% - ${o.x - 34}px)` }}>
-          {ITEMS[i].year}
-        </div>
-      ))}
+      {pts.map((o, i) => {
+        const it = ITEMS[i];
+        const on = drawn >= o.j - 1 ? "in" : "";
+        const left = mobile ? o.x + R + 22 : o.x + R + W * 0.1;
+        return (
+          <div key={i}>
+            {!mobile && (
+              <div className={`xp-year ${on}`} style={{ top: o.y, right: W - (o.x - R - 24) }}>{it.year}</div>
+            )}
+            <div className={`xp-text ${on}`} style={{ top: o.y, left, width: Math.max(160, Math.min(580, W - left - (mobile ? 16 : 30))) }}>
+              <small className="yr-m">{it.year}</small>
+              {it.logo && <img className="xp-logo" src={it.logo} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />}
+              <p className="xp-line">{it.when} ({it.org}):</p>
+              <p className="xp-role">{it.role}</p>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
