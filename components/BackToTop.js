@@ -10,7 +10,8 @@ export default function BackToTop() {
   }, []);
   return (
     <a href="#top" className={`top ${show ? "show" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1}>
-      &uarr;&nbsp;back to top
+      <span className="arr">&uarr;</span>
+      <span className="txt">back to top</span>
     </a>
   );
 }
