@@ -1,9 +1,10 @@
 import "./globals.css";
-import { Manrope } from "next/font/google";
+import { Roboto } from "next/font/google";
+import Header from "../components/Header";
 import BackToTop from "../components/BackToTop";
 import { GitHubIcon, LinkedInIcon } from "../components/Icons";
 
-const font = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "800"] });
+const font = Roboto({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: "Don Lena | Software Engineer",
@@ -24,18 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body id="top" className={font.className}>
-        <header>
-          <nav className="nav" aria-label="Main">
-            <a className="logo" href="/">dl</a>
-            <ul>
-              <li><a href="/#skills">Skills</a></li>
-              <li><a href="/#work">My Work</a></li>
-              <li><a href="/#experience">Experience</a></li>
-              <li><a href="/#referrals">Referrals</a></li>
-              <li><a href="/#contact">Contact</a></li>
-            </ul>
-          </nav>
-        </header>
+        <Header />
         <div className="rail" aria-label="Social links">
           <a href={GH} aria-label="GitHub"><GitHubIcon /></a>
           <a href={LI} aria-label="LinkedIn"><LinkedInIcon /></a>
