@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 export default function ContactForm() {
+  const router = useRouter();
   const [state, setState] = useState("idle");
   async function submit(e) {
     e.preventDefault();
@@ -9,8 +11,7 @@ export default function ContactForm() {
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
-      e.target.reset();
-      setState("sent");
+      router.push("/contact/thanks");
     } catch {
       setState("error");
     }
@@ -23,10 +24,7 @@ export default function ContactForm() {
       <textarea name="message" placeholder="message" aria-label="Message" required maxLength={4000} />
       <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Send"}</button>
-      <p role="status" className="note">
-        {state === "sent" && "Thanks! Your message is on its way."}
-        {state === "error" && "Something went wrong. Please try again."}
-      </p>
+      <p role="status" className="note">{state === "error" && "Something went wrong. Please try again."}</p>
     </form>
   );
 }

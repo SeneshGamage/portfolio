@@ -27,20 +27,21 @@ export default function Experience() {
     const el = box.current;
     const W = el.clientWidth;
     const mobile = W < 760;
-    const vh = Math.max(window.innerHeight, 640); // one screen per entry
+    const vh = mobile ? 420 : Math.max(window.innerHeight, 640); // height given to each entry
     const n = ITEMS.length;
     const H = n * vh;
-    const R = mobile ? 15 : 46;
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2b2f5a";
+    const R = mobile ? 14 : 46;
+    const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#30355d";
 
-    // Path: enters from the top, bends around each dot, leaves toward the next one.
-    const dotX = (i) => (mobile ? 32 : W * (i % 2 ? 0.42 : 0.48));
-    const bend = mobile ? 14 : W * 0.06;
+    // Path: enters from the top, bends around each dot, and runs down to the end of the grid.
+    const dotX = (i) => (mobile ? W * (i % 2 ? 0.4 : 0.3) : W * (i % 2 ? 0.42 : 0.48));
+    const bend = mobile ? W * 0.1 : W * 0.06;
     const ctrl = [[dotX(0) - bend * 1.2, 0]];
     ITEMS.forEach((_, i) => {
       const s = i % 2 ? -1 : 1, x = dotX(i), y = (i + 0.5) * vh;
       ctrl.push([x - s * bend, y - 0.36 * vh], [x, y], [x - s * bend * 0.9, y + 0.34 * vh]);
     });
+    ctrl.push([dotX(n - 1), H]);
     const curve = new THREE.CatmullRomCurve3(ctrl.map(([x, y]) => new THREE.Vector3(x, -y, 0)));
 
     const ys = [];
@@ -77,6 +78,7 @@ export default function Experience() {
       const yDraw = window.innerHeight * 0.62 - r.top;
       let j = 0;
       while (j < SEG && ys[j] < yDraw) j++;
+      if (r.bottom <= window.innerHeight + 40) j = SEG; // finish the line at the end of the grid
       target = j;
       setDrawn(j);
     };
@@ -107,19 +109,17 @@ export default function Experience() {
 
   const { W, H, R, mobile, pts } = lay;
   return (
-    <div ref={box} className="xp" style={{ height: H || ITEMS.length * 720 }}>
+    <div ref={box} className="xp" style={{ height: H || ITEMS.length * 420 }}>
       <canvas ref={cv} className="xp-canvas" />
       {pts.map((o, i) => {
         const it = ITEMS[i];
         const on = drawn >= o.j - 1 ? "in" : "";
-        const left = mobile ? o.x + R + 22 : o.x + R + W * 0.1;
+        const left = mobile ? W * 0.58 : o.x + R + W * 0.1;
+        const gap = mobile ? 8 : 24;
         return (
           <div key={i}>
-            {!mobile && (
-              <div className={`xp-year ${on}`} style={{ top: o.y, right: W - (o.x - R - 24) }}>{it.year}</div>
-            )}
-            <div className={`xp-text ${on}`} style={{ top: o.y, left, width: Math.max(160, Math.min(580, W - left - (mobile ? 16 : 30))) }}>
-              <small className="yr-m">{it.year}</small>
+            <div className={`xp-year ${on}`} style={{ top: o.y, right: W - (o.x - R - gap) }}>{it.year}</div>
+            <div className={`xp-text ${on}`} style={{ top: o.y, left, width: Math.max(120, Math.min(580, W - left - (mobile ? 14 : 30))) }}>
               {it.logo && <img className="xp-logo" src={it.logo} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />}
               <p className="xp-line">{it.when} ({it.org}):</p>
               <p className="xp-role">{it.role}</p>
