@@ -9,7 +9,7 @@ import { listReferrals } from "../lib/store";
 export const revalidate = 60;
 
 // Sample referrals so you can check the design. Set to false before you go live.
-const SHOW_DUMMY = true;
+const SHOW_DUMMY = false;
 const DUMMY = [
   { id: "d1", name: "Jane Doe", designation: "Engineering Manager", company: "Example Corp", comment: "Don picks things up quickly and delivers clean, reliable work. He made our on-call days much calmer." },
   { id: "d2", name: "John Smith", designation: "Senior Software Engineer", company: "Sample Systems", comment: "A great teammate who explains his ideas clearly and always follows through. I'd gladly work with him again." },
