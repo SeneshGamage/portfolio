@@ -1,10 +1,10 @@
 import "./globals.css";
-import { Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
 import Header from "../components/Header";
 import BackToTop from "../components/BackToTop";
 import { GitHubIcon, LinkedInIcon } from "../components/Icons";
 
-const font = Roboto({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
+const font = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: "Don Lena | Software Engineer",
@@ -34,8 +34,17 @@ export default function RootLayout({ children }) {
         <BackToTop />
         {children}
         <footer>
-          <div><a href="mailto:you@example.com">Email</a><a href={GH}>GitHub</a><a href={LI}>LinkedIn</a></div>
+          <div className="flinks">
+            <a href="mailto:you@example.com">Email</a>
+            <a href={GH}>GitHub</a>
+            <a href={LI}>LinkedIn</a>
+            <a href="/privacy">Privacy</a>
+          </div>
           <p>&copy; 2026 Don Lena. All rights reserved.</p>
+          <p className="credit">
+            Design inspired by <a href="https://www.tim-gesemann.dev" target="_blank" rel="noopener noreferrer">Tim Gesemann’s portfolio</a>.
+            Rebuilt from scratch in Next.js, with a new tech stack, a referrals section and my own touches.
+          </p>
         </footer>
       </body>
     </html>
