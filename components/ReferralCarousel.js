@@ -4,6 +4,15 @@ import { useEffect, useRef, useState } from "react";
 export default function ReferralCarousel({ items }) {
   const row = useRef(null);
   const [paused, setPaused] = useState(false);
+  const [scrollable, setScrollable] = useState(false);
+
+  useEffect(() => {
+    const el = row.current;
+    const check = () => setScrollable(el.scrollWidth > el.clientWidth + 4);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [items.length]);
 
   const move = (dir) => {
     const el = row.current;
@@ -15,12 +24,12 @@ export default function ReferralCarousel({ items }) {
     else el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
-  // Auto-advance every 4s; pauses on hover, focus and touch, and for reduced motion.
+  // Auto-advance only when there are more cards than fit; pauses on hover, focus and touch.
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!scrollable || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => move(1), 4000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, scrollable]);
 
   return (
     <div
@@ -32,7 +41,7 @@ export default function ReferralCarousel({ items }) {
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setTimeout(() => setPaused(false), 5000)}
     >
-      <button className="arrow" aria-label="Previous referral" onClick={() => move(-1)}>&larr;</button>
+      {scrollable && <button className="arrow" aria-label="Previous referral" onClick={() => move(-1)}>&larr;</button>}
       <div className="track" ref={row} tabIndex={0} aria-label="Referrals">
         {items.map((r) => (
           <blockquote className="card ref" key={r.id}>
@@ -41,7 +50,7 @@ export default function ReferralCarousel({ items }) {
           </blockquote>
         ))}
       </div>
-      <button className="arrow" aria-label="Next referral" onClick={() => move(1)}>&rarr;</button>
+      {scrollable && <button className="arrow" aria-label="Next referral" onClick={() => move(1)}>&rarr;</button>}
     </div>
   );
 }
