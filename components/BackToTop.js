@@ -1,30 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Desktop: shows after you scroll down. Phone: appears when you scroll up, hides when you scroll down or stop.
 export default function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    let last = window.scrollY, t;
-    const on = () => {
-      const y = window.scrollY;
-      if (window.innerWidth <= 820) {
-        clearTimeout(t);
-        const up = y < last;
-        setShow(y > 300 && up);
-        if (y > 300 && up) t = setTimeout(() => setShow(false), 3000);
-      } else {
-        setShow(y > 300);
-      }
-      last = y;
-    };
+    const on = () => setShow(window.scrollY > 300);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", on); };
+    return () => window.removeEventListener("scroll", on);
   }, []);
   return (
     <a href="#top" className={`top ${show ? "show" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1} aria-label="Back to top">
-      <span className="arr">&uarr;</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z" />
+      </svg>
       <span className="txt">back to top</span>
     </a>
   );
