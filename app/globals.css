@@ -27,7 +27,8 @@ header.hide{transform:translateY(-100%)}
 
 main,.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 section{padding:90px 0 40px}
-h2{font-size:2rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase;color:#000;margin-bottom:32px}
+/*h2{font-size:2rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase;color:#000;margin-bottom:32px}*/
+h2{font-size:1.5rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase;color:#000;margin-bottom:32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* hero */
@@ -73,11 +74,14 @@ h2{font-size:2rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase
 .xp-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .xp-text,.xp-year{position:absolute;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .7s,transform .7s}
 .xp-text.in,.xp-year.in{opacity:1;transform:translateY(-50%)}
-.xp-year{font-size:clamp(2.4rem,5.2vw,6.2rem);font-weight:400;color:var(--ink);opacity:0;line-height:1;white-space:nowrap}
+/*.xp-year{font-size:clamp(2.4rem,5.2vw,6.2rem);font-weight:400;color:var(--ink);opacity:0;line-height:1;white-space:nowrap}*/
+.xp-year{font-size:clamp(1.8rem,3.6vw,4.2rem);font-weight:400;color:var(--ink);opacity:0;line-height:1;white-space:nowrap}
 .xp-year.in{opacity:.85}
 .xp-logo{display:block;width:clamp(150px,25vw,480px);height:auto;margin-bottom:18px}
-.xp-line{font-size:clamp(1rem,2.1vw,2.6rem);line-height:1.25}
-.xp-role{font-size:clamp(1rem,2.1vw,2.6rem);line-height:1.25;font-weight:700}
+.xp-line{font-size:clamp(.9rem,1.5vw,1.8rem);line-height:1.25}
+.xp-role{font-size:clamp(.9rem,1.5vw,1.8rem);line-height:1.25;font-weight:700}
+/*.xp-line{font-size:clamp(1rem,2.1vw,2.6rem);line-height:1.25}
+.xp-role{font-size:clamp(1rem,2.1vw,2.6rem);line-height:1.25;font-weight:700}*/
 
 /* referrals: liquid glass, three cards in view */
 .glass-sec{position:relative;overflow:hidden;padding:90px 0;background:linear-gradient(135deg,#e6e5f2 0%,#f7f5f1 45%,#fbe6e0 100%)}
@@ -137,7 +141,8 @@ body>footer p{margin-top:14px}
   header{display:none}
   html{scroll-padding-top:0}
   section{padding:56px 0 24px}
-  h2{text-align:center;font-size:1.6rem}
+  /*h2{text-align:center;font-size:1.6rem}*/
+  h2{text-align:center;font-size:1.3rem}
   .hero{grid-template-columns:1fr;min-height:0;text-align:center;padding-top:32px}
   .photo{order:-1;width:min(260px,70%)}
   .hi{font-size:2.6rem}
