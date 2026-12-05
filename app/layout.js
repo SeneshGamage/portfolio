@@ -2,7 +2,8 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import Header from "../components/Header";
 import BackToTop from "../components/BackToTop";
-import { GitHubIcon, LinkedInIcon } from "../components/Icons";
+import { GitHubIcon, LinkedInIcon, FacebookIcon } from "../components/Icons";
+import LoadingScreen from "../components/LoadingScreen";
 
 const font = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
 export const metadata = {
@@ -20,15 +21,19 @@ export const metadata = {
 // Replace YOUR-USERNAME with your real handles.
 const GH = "https://github.com/YOUR-USERNAME";
 const LI = "https://www.linkedin.com/in/YOUR-USERNAME";
+const FB = "https://www.facebook.com/YOUR-USERNAME";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body id="top" className={font.className}>
+      <LoadingScreen />
+      <noscript><style>{".ls{display:none}"}</style></noscript>
         <Header />
         <div className="rail" aria-label="Social links">
-          <a href={GH} aria-label="GitHub"><GitHubIcon /></a>
-          <a href={LI} aria-label="LinkedIn"><LinkedInIcon /></a>
+          <a href={FB} aria-label="Facebook"><FacebookIcon size={22} /></a>
+          <a href={GH} aria-label="GitHub"><GitHubIcon size={22} /></a>
+          <a href={LI} aria-label="LinkedIn"><LinkedInIcon size={22} /></a>
           <span />
         </div>
         <BackToTop />

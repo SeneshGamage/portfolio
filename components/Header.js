@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// On phones the menu hides when you scroll down and returns when you scroll up.
+// Hides when you scroll down and comes back when you scroll up.
 export default function Header() {
   const [hide, setHide] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      setHide(window.innerWidth <= 820 && y > 80 && y > last);
+      if (Math.abs(y - last) < 6) return;
+      setHide(y > 80 && y > last);
       last = y;
     };
     window.addEventListener("scroll", on, { passive: true });
