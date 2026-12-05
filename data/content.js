@@ -6,12 +6,14 @@ export const SKILLS = [
     ["postgresql", "PostgreSQL", "https://www.postgresql.org"],
     ["prisma/30355d", "Prisma", "https://www.prisma.io"],
     ["docker", "Docker", "https://www.docker.com"],
-    ["microsoftazure", "Azure", "https://azure.microsoft.com"],
+    //["microsoftazure", "Azure", "https://azure.microsoft.com"],
+    ["/icons/azure.svg", "Azure", "https://azure.microsoft.com"],
     ["googlecloud", "Google Cloud", "https://cloud.google.com"],
     ["prometheus", "Prometheus", "https://prometheus.io"],
     ["grafana", "Grafana", "https://grafana.com"],
     ["firebase", "Firebase", "https://firebase.google.com"],
-    ["openjdk/30355d", "Java", "https://www.java.com"],
+    //["openjdk/30355d", "Java", "https://www.java.com"],
+    ["/icons/java.svg", "Java", "https://www.java.com"],
   ];
   
   // To add a project, copy one entry and edit it.
