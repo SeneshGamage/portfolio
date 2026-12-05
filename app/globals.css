@@ -159,6 +159,7 @@ body>footer p{margin-top:14px}
   .xp-year{font-size:1.5rem}
   .xp-text{text-align:center}
   .xp-logo{width:min(130px,100%);margin:0 auto 10px}
+  .xp-logo{max-height:220px;object-fit:contain;object-position:left}
   .xp-line,.xp-role{font-size:.8rem}
   .glass-sec{padding:56px 0}
   .track .card{flex-basis:100%}
@@ -170,3 +171,15 @@ body>footer p{margin-top:14px}
   .top{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* clickable logos, skill icons and project links */
+.skills a{display:block;line-height:0;transition:transform .2s}
+.skills a:hover{transform:scale(1.12)}
+.xp-text{pointer-events:none}
+.xp-text.in{pointer-events:auto}
+.xp-text a{display:block;width:fit-content;transition:opacity .2s}
+.xp-text a:hover{opacity:.7}
+.links{display:flex;justify-content:space-between;align-items:center}
+.live{font-size:.9rem;font-weight:700;color:var(--accent);text-decoration:none}
+.live:hover{text-decoration:underline}
+@media (max-width:820px){.xp-text a{margin:0 auto}.links{flex-direction:column;gap:12px}}
