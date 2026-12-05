@@ -46,7 +46,7 @@ export default async function Home() {
           <div className="skills">
             {SKILLS.map(([slug, name, url]) => (
               <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
-                <img src={`https://cdn.simpleicons.org/${slug}`} alt={name} />
+                <img src={slug.startsWith("/") ? slug : `https://cdn.simpleicons.org/${slug}`} alt={name} />
               </a>
             ))}
           </div>
