@@ -5,30 +5,9 @@ import Reveal from "../components/Reveal";
 import Photo from "../components/Photo";
 import { GitHubIcon } from "../components/Icons";
 import { listReferrals } from "../lib/store";
+import { SKILLS, PROJECTS } from "../data/content";
 
 export const revalidate = 60;
-
-// Sample referrals so you can check the design. Set to false before you go live.
-const SHOW_DUMMY = false;
-const DUMMY = [
-  { id: "d1", name: "Jane Doe", designation: "Engineering Manager", company: "Example Corp", comment: "Don picks things up quickly and delivers clean, reliable work. He made our on-call days much calmer." },
-  { id: "d2", name: "John Smith", designation: "Senior Software Engineer", company: "Sample Systems", comment: "A great teammate who explains his ideas clearly and always follows through. I'd gladly work with him again." },
-  { id: "d3", name: "Sam Lee", designation: "Team Lead", company: "Demo Labs", comment: "Curious, careful and kind. Don took ownership of a tricky integration and finished it ahead of schedule." },
-  { id: "d4", name: "Priya Rao", designation: "Product Owner", company: "Placeholder Inc", comment: "He turns rough ideas into working features fast, and keeps everyone updated along the way." },
-  { id: "d5", name: "Alex Kim", designation: "DevOps Engineer", company: "Test Cloud Co", comment: "Strong with cloud tools and monitoring, and always ready to help others learn." },
-];
-
-const SKILLS = [
-  ["react", "React"], ["typescript", "TypeScript"], ["nodedotjs", "Node.js"], ["postgresql", "PostgreSQL"],
-  ["prisma/30355d", "Prisma"], ["docker", "Docker"], ["microsoftazure", "Azure"], ["googlecloud", "Google Cloud"],
-  ["prometheus", "Prometheus"], ["grafana", "Grafana"], ["firebase", "Firebase"], ["openjdk/30355d", "Java"],
-];
-
-const PROJECTS = [
-  { t: "Multi-cloud Incident Management", d: "A production system built at WSO2 that brings alerts from Azure Monitor, GCP Cloud Monitoring, Prometheus, Icinga2 and OpenSearch into one place, with ServiceNow tickets and Twilio escalation.", s: "Azure, GCP, Prometheus, ServiceNow, Twilio" /* , r: "Handles 500+ alerts a day across 5 platforms" (add a real number), github: "https://github.com/..." (only if the code is public) */ },
-  { t: "Stellarion", d: "A web platform that makes astronomy easy to learn. Built with my team as a UCSC group project.", s: "React, TypeScript, Node.js, PostgreSQL, Prisma, Firebase", github: "https://github.com/YOUR-USERNAME/stellarion" },
-  { t: "GearRent Pro", d: "A desktop app for managing equipment rentals, with a reservation calendar, full record management and PDF reports.", s: "Java, JavaFX, iText", github: "https://github.com/YOUR-USERNAME/gearrent-pro" },
-];
 
 async function getReferrals() {
   try {
@@ -40,8 +19,7 @@ async function getReferrals() {
 }
 
 export default async function Home() {
-  const refs = await getReferrals();
-  const list = refs.length ? refs : SHOW_DUMMY ? DUMMY : [];
+  const list = await getReferrals();
   return (
     <>
       <div className="wrap">
@@ -66,8 +44,10 @@ export default async function Home() {
         <div className="wrap">
           <h2>I'm good at this</h2>
           <div className="skills">
-            {SKILLS.map(([slug, name]) => (
-              <img key={name} src={`https://cdn.simpleicons.org/${slug}`} alt={name} title={name} />
+            {SKILLS.map(([slug, name, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+                <img src={`https://cdn.simpleicons.org/${slug}`} alt={name} />
+              </a>
             ))}
           </div>
         </div>
@@ -84,10 +64,15 @@ export default async function Home() {
                   <p>{p.d}</p>
                   {p.r && <div className="result">{p.r}</div>}
                   <div className="stack">{p.s}</div>
-                  {p.github && (
-                    <a className="gh" href={p.github} aria-label={`${p.t} on GitHub`}>
-                      <GitHubIcon size={26} />
-                    </a>
+                  {(p.live || p.github) && (
+                    <div className="links">
+                      {p.live ? <a className="live" href={p.live} target="_blank" rel="noopener noreferrer">LIVE DEMO &nearr;</a> : <span />}
+                      {p.github && (
+                        <a className="gh" href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.t} on GitHub`}>
+                          <GitHubIcon size={26} />
+                        </a>
+                      )}
+                    </div>
                   )}
                 </article>
               </Reveal>
