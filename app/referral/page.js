@@ -1,5 +1,5 @@
 import ReferralForm from "../../components/ReferralForm";
-export const metadata = { title: "Add a referral | Don Lena" };
+export const metadata = { title: "Add a referral | Senesh Gamage" };
 export default function Referral() {
   return (
     <main>

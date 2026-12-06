@@ -8,20 +8,20 @@ import LoadingScreen from "../components/LoadingScreen";
 const font = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: "Don Lena | Software Engineer",
-  description: "Portfolio of Don Lena, computer science undergraduate and cloud and full stack engineer.",
+  title: "Senesh Gamage | Portfolio",
+  description: "Portfolio of Senesh Gamage, computer science undergraduate and cloud and full stack engineer.",
   openGraph: {
-    title: "Don Lena | Software Engineer",
-    description: "Cloud and full stack engineer. See my projects, experience and referrals.",
+    title: "Senesh Gamage | Portfolio",
+    description: "Cloud and full stack engineer. See my projects, experience and recommendations.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
 };
 
 // Replace YOUR-USERNAME with your real handles.
-const GH = "https://github.com/YOUR-USERNAME";
-const LI = "https://www.linkedin.com/in/YOUR-USERNAME";
-const FB = "https://www.facebook.com/YOUR-USERNAME";
+const GH = "https://github.com/SeneshGamage";
+const LI = "https://www.linkedin.com/in/seneshgamage2000";
+const FB = "https://web.facebook.com/senesh.gamage.562";
 
 export default function RootLayout({ children }) {
   return (
@@ -40,12 +40,12 @@ export default function RootLayout({ children }) {
         {children}
         <footer>
           <div className="flinks">
-            <a href="mailto:you@example.com">Email</a>
+            <a href="mailto:seneshgamage2000@gmail.com">Email</a>
             <a href={GH}>GitHub</a>
             <a href={LI}>LinkedIn</a>
             <a href="/privacy">Privacy</a>
           </div>
-          <p>&copy; 2026 Don Lena. All rights reserved.</p>
+          <p>&copy; 2026 Senesh Gamage. All rights reserved.</p>
           <p className="credit">
             Design inspired by <a href="https://www.tim-gesemann.dev" target="_blank" rel="noopener noreferrer">Tim Gesemann’s portfolio</a>.
             Rebuilt from scratch in Next.js, with a new tech stack, a referrals section and my own touches.

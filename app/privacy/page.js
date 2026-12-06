@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy | Don Lena" };
+export const metadata = { title: "Privacy | Senesh Gamage" };
 export default function Privacy() {
   return (
     <main>

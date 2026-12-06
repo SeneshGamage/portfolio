@@ -1,4 +1,4 @@
-export const metadata = { title: "Thank you | Don Lena" };
+export const metadata = { title: "Thank you | Senesh Gamage" };
 export default function Thanks() {
   return (
     <main>
