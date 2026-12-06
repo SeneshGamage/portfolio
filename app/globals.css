@@ -222,3 +222,6 @@ body>footer p{margin-top:14px}
 .drow button.end:hover b,.drow button.end:focus-visible b{opacity:0;transform:scale(0)}
 .drow button.end:hover svg,.drow button.end:focus-visible svg{opacity:1;transform:none}
 .drow button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+
+.logo img{display:block;width:48px;height:48px;border-radius:50%;transition:transform .25s ease}
+.logo:hover img{transform:scale(1.08) rotate(-4deg)}
