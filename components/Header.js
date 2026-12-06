@@ -12,13 +12,20 @@ export default function Header() {
       setHide(y > 80 && y > last);
       last = y;
     };
+    const reset = () => { last = window.scrollY; setHide(false); };
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("scroll-restored", reset);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("scroll-restored", reset);
+    };
   }, []);
   return (
     <header className={hide ? "hide" : ""}>
       <nav className="nav" aria-label="Main">
-        <a className="logo" href="/">dl</a>
+      <a className="logo" href="/" aria-label="Senesh Gamage, home">
+        <img src="/logo.png" alt="" width="48" height="48" />
+      </a>
         <ul>
           <li><a href="/#skills">Skills</a></li>
           <li><a href="/#work">My Work</a></li>

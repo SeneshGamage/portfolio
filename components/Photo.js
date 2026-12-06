@@ -3,5 +3,5 @@ import { useState } from "react";
 // Shows public/photo.png. If the file is missing, the initials show instead.
 export default function Photo() {
   const [ok, setOk] = useState(true);
-  return ok ? <img src="/assets/photo.png" alt="Portrait of Don Lena" onError={() => setOk(false)} /> : <b>DL</b>;
+  return ok ? <img src="/assets/photo.png" alt="Portrait of Senesh Gamage" onError={() => setOk(false)} /> : <b>DL</b>;
 }
