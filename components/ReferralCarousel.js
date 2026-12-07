@@ -83,7 +83,7 @@ export default function ReferralCarousel({ items: given }) {
           {shown.map((r) => (
             <blockquote className="card ref" key={r.id}>
               <p>&ldquo;{r.comment}&rdquo;</p>
-              <footer><b>{r.name}</b><span>{r.designation}, {r.company}</span></footer>
+              <footer><b>{r.name}</b><span>{r.designation}, {r.company}</span>{r.relationship && <em>{r.relationship}</em>}</footer>
             </blockquote>
           ))}
         </div>
