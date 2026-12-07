@@ -30,7 +30,7 @@ export default function Header() {
           <li><a href="/#skills">Skills</a></li>
           <li><a href="/#work">My Work</a></li>
           <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#referrals">Referrals</a></li>
+          <li><a href="/#recommendations">Recommendations</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
       </nav>
