@@ -40,6 +40,6 @@ export const SKILLS = [
   
   // Experience: the logo links to the url.
   export const EXPERIENCE = [
-    { year: "2023", when: "2023 - 2026", org: "University of Colombo School of Computing", role: "BSc in Computer Science", logo: "/logos/ucsc.png", url: "https://ucsc.cmb.ac.lk" },
+    { year: "2023", when: "2023 - 2026", org: "University of Colombo School of Computing", role: "BSc in Computer Science", logo: "/logos/ucsc.webp", url: "https://ucsc.cmb.ac.lk" },
     { year: "2025", when: "2025/11 - 2026/06", org: "Choreo Labs (Formerly WSO2", role: "Site Reliability Engineering Intern", logo: "/logos/choreo-labs.svg" , url: "https://choreolabs.com" },
   ];

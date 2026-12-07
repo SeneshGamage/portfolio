@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
           <p>&copy; 2026 Senesh Gamage. All rights reserved.</p>
           <p className="credit">
             Design inspired by <a href="https://www.tim-gesemann.dev" target="_blank" rel="noopener noreferrer">Tim Gesemann’s portfolio</a>.
-            Rebuilt from scratch in Next.js, with a new tech stack, a referrals section and my own touches.
+            Rebuilt from scratch in Next.js, with a new tech stack, a a recommendations section and my own touches.
           </p>
         </footer>
       </body>

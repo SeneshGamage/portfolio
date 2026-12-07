@@ -29,6 +29,7 @@ header.hide{transform:translateY(-100%)}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 main,.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+main.home{max-width:none;padding:0}
 section{padding:90px 0 40px}
 /*h2{font-size:2rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase;color:#000;margin-bottom:32px}*/
 h2{font-size:1.5rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase;color:#000;margin-bottom:32px}
@@ -206,7 +207,8 @@ body>footer p{margin-top:14px}
 .ls-dot{width:16px;height:16px;border-radius:50%;background:var(--ink);animation:lsPulse 1.2s ease-in-out infinite}
 .ls-dot:nth-child(2){background:var(--accent);animation-delay:.15s}
 .ls-dot:nth-child(3){animation-delay:.3s}
-@keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35;filter:blur(2px)}50%{transform:translateY(-10px) scale(1);opacity:1;filter:blur(0)}}
+/*@keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35;filter:blur(2px)}50%{transform:translateY(-10px) scale(1);opacity:1;filter:blur(0)}}*/
+@keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35}50%{transform:translateY(-10px) scale(1);opacity:1}}
 
 /* referrals: carousel and glass dots */
 .rvp{overflow:hidden;margin:0 -24px;padding:14px 24px 34px}
@@ -225,3 +227,5 @@ body>footer p{margin-top:14px}
 
 .logo img{display:block;width:48px;height:48px;border-radius:50%;transition:transform .25s ease}
 .logo:hover img{transform:scale(1.08) rotate(-4deg)}
+
+.ref footer em{font-style:normal;font-size:.85rem;color:var(--muted);margin-top:4px}

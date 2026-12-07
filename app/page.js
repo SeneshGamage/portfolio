@@ -21,7 +21,7 @@ async function getReferrals() {
 export default async function Home() {
   const list = await getReferrals();
   return (
-    <>
+    <main className="home">
       <div className="wrap">
         <section className="hero">
           <div>
@@ -86,16 +86,16 @@ export default async function Home() {
         <Experience />
       </section>
 
-      <section id="referrals" className="glass-sec">
+      <section id="recommendations" className="glass-sec">
         <div className="wrap">
-          <h2>Referrals</h2>
+          <h2>Recommendations</h2>
           {list.length === 0 ? (
             <p className="empty">Kind words from people I've worked with will appear here.</p>
           ) : (
             <ReferralCarousel items={list} />
           )}
           <div className="actions">
-            <a className="btn" href="/referral">ADD A REFERRAL</a>
+          <a className="btn" href="/recommend">Recommend Me</a>
           </div>
         </div>
       </section>
@@ -109,6 +109,6 @@ export default async function Home() {
           </div>
         </section>
       </div>
-    </>
+    </main>
   );
 }
