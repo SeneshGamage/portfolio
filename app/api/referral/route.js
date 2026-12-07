@@ -10,6 +10,7 @@ export async function POST(req) {
       name: f("name", 80),
       designation: f("designation", 80),
       company: f("company", 80),
+      relationship: f("relationship", 60),
       comment: f("comment", 800),
       approved: false,
       at: new Date().toISOString(),
@@ -20,8 +21,8 @@ export async function POST(req) {
     if (process.env.MAIL_USER) try {
       const link = `${process.env.SITE_URL}/api/referral/approve?id=${item.id}&token=${process.env.ADMIN_TOKEN}`;
       await sendMail({
-        subject: `New referral from ${item.name}`,
-        text: `${item.name}, ${item.designation} at ${item.company}\n\n${item.comment}\n\nApprove it to show on your site:\n${link}`,
+        subject: `New recommendation from ${item.name}`,
+        text: `${item.name}, ${item.designation} at ${item.company}${item.relationship ? ` (${item.relationship})` : ""}\n\n${item.comment}\n\nApprove it to show on your site:\n${link}`,
       });
     } catch {}
     return Response.json({ ok: true });
