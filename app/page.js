@@ -21,7 +21,7 @@ async function getReferrals() {
 export default async function Home() {
   const list = await getReferrals();
   return (
-    <>
+    <main className="home">
       <div className="wrap">
         <section className="hero">
           <div>
@@ -109,6 +109,6 @@ export default async function Home() {
           </div>
         </section>
       </div>
-    </>
+    </main>
   );
 }
