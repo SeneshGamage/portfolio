@@ -225,3 +225,5 @@ body>footer p{margin-top:14px}
 
 .logo img{display:block;width:48px;height:48px;border-radius:50%;transition:transform .25s ease}
 .logo:hover img{transform:scale(1.08) rotate(-4deg)}
+
+.ref footer em{font-style:normal;font-size:.85rem;color:var(--muted);margin-top:4px}
