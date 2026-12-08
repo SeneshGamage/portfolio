@@ -130,7 +130,7 @@ export default function Experience() {
                 <div className={`xp-text ${cls}`} style={{ top: dy, left, width }}>
                   {it.logo && (() => {
                     const img = <img className="xp-logo" src={it.logo} alt={it.url ? "" : it.org} onError={(e) => (e.currentTarget.style.display = "none")} />;
-                    return it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer" aria-label={it.org}>{img}</a> : img;
+                    return it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer" loading="lazy" decoding="async" aria-label={it.org}>{img}</a> : img;
                   })()}
                   <p className="xp-line">{it.when} ({it.org}):</p>
                   <p className="xp-role">{it.role}</p>
