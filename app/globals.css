@@ -97,9 +97,12 @@ h2{font-size:1.5rem;font-weight:700;letter-spacing:.15rem;text-transform:upperca
 
 /* referrals: liquid glass, three cards in view */
 .glass-sec{position:relative;overflow:hidden;padding:90px 0;background:linear-gradient(135deg,#e6e5f2 0%,#f7f5f1 45%,#fbe6e0 100%)}
-.glass-sec:before,.glass-sec:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);z-index:0;animation:drift 18s ease-in-out infinite alternate}
+/*.glass-sec:before,.glass-sec:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);z-index:0;animation:drift 18s ease-in-out infinite alternate}
 .glass-sec:before{width:380px;height:380px;background:var(--ink);left:-80px;top:40px;opacity:.35}
-.glass-sec:after{width:340px;height:340px;background:var(--accent);right:-60px;bottom:20px;opacity:.35;animation-delay:-9s}
+.glass-sec:after{width:340px;height:340px;background:var(--accent);right:-60px;bottom:20px;opacity:.35;animation-delay:-9s}*/
+.glass-sec:before,.glass-sec:after{content:"";position:absolute;border-radius:50%;z-index:0;animation:drift 18s ease-in-out infinite alternate}
+.glass-sec:before{width:520px;height:520px;background:radial-gradient(circle,rgba(47,53,92,.38),transparent 68%);left:-160px;top:-40px}
+.glass-sec:after{width:480px;height:480px;background:radial-gradient(circle,rgba(231,71,43,.35),transparent 68%);right:-140px;bottom:-60px;animation-delay:-9s}
 .glass-sec .wrap{position:relative;z-index:1}
 @keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
 .empty{font-size:1.05rem;color:var(--muted)}
@@ -201,13 +204,16 @@ body>footer p{margin-top:14px}
 .xp-ball{fill:var(--ink);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s cubic-bezier(.34,1.9,.64,1)}
 .xp-ball.on{transform:scale(1)}
 
-.ls{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s ease,filter .6s ease,visibility .6s}
-.ls.hide{opacity:0;filter:blur(8px);visibility:hidden;pointer-events:none}
+/*.ls{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s ease,filter .6s ease,visibility .6s}
+.ls.hide{opacity:0;filter:blur(8px);visibility:hidden;pointer-events:none}*/
+.ls{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s ease}
+.ls.hide{opacity:0;pointer-events:none}
 .ls-dots{display:flex;gap:14px}
 .ls-dot{width:16px;height:16px;border-radius:50%;background:var(--ink);animation:lsPulse 1.2s ease-in-out infinite}
 .ls-dot:nth-child(2){background:var(--accent);animation-delay:.15s}
 .ls-dot:nth-child(3){animation-delay:.3s}
 /*@keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35;filter:blur(2px)}50%{transform:translateY(-10px) scale(1);opacity:1;filter:blur(0)}}*/
+/*@keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35}50%{transform:translateY(-10px) scale(1);opacity:1}}*/
 @keyframes lsPulse{0%,100%{transform:translateY(0) scale(.7);opacity:.35}50%{transform:translateY(-10px) scale(1);opacity:1}}
 
 /* referrals: carousel and glass dots */
@@ -229,3 +235,14 @@ body>footer p{margin-top:14px}
 .logo:hover img{transform:scale(1.08) rotate(-4deg)}
 
 .ref footer em{font-style:normal;font-size:.85rem;color:var(--muted);margin-top:4px}
+
+select{font:inherit;font-size:1rem;letter-spacing:.1rem;padding:16px 48px 16px 16px;border:1px solid var(--ink);border-radius:0;background-color:#fff;color:var(--text);width:100%;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232f355c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:16px}
+select:has(option[value=""]:checked){color:#757575}
+select option{color:var(--text);font-size:1rem}
+
+.rec .contact p{margin-top:0}
+.rec .contact h2{margin-top:0}
+
+.privacy-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.privacy-content .text { max-width: 60%; }
+.privacy-content img { flex-shrink: 0; border-radius: 8px; /* Optional: Add rounded corners to the GIF */}
