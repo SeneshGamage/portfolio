@@ -8,6 +8,7 @@
     "nodemailer": "^6.9.16",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.170.0"
+    "three": "^0.170.0",
+    "browserslist": ["chrome >= 109", "edge >= 109", "firefox >= 109", "safari >= 16"]
   }
 }
