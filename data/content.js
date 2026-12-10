@@ -20,21 +20,27 @@ export const SKILLS = [
   // Optional fields: github, live (demo link), r (a result line such as "Handles 500+ alerts a day").
   export const PROJECTS = [
     {
+      t: "AquaFlow",
+      d: "End-to-end platform for the pet fish trade: catalog, stock, orders and shipment tracking, with separate secure portals for owners, suppliers and buyers.",
+      s: "Next.js · TypeScript · Spring Boot · PostgreSQL · Tailwind CSS · Docker · GitHub Actions",
+      github: "https://github.com/YOUR-USERNAME/gearrent-pro",
+    },
+    {
       t: "Multi-cloud Incident Management",
       d: "A production system built at WSO2 that brings alerts from Azure Monitor, GCP Cloud Monitoring, Prometheus, Icinga2 and OpenSearch into one place, with ServiceNow tickets and Twilio escalation.",
       s: "Azure, GCP, Prometheus, ServiceNow, Twilio",
+    },
+    {
+      t: "Docker to Kubernetes",
+      d: "A DevOps project: containerized a Node.js app, orchestrated it with Compose and Kubernetes, and automated builds with GitHub Actions CI/CD",
+      s: "Docker, Kubernetes, Docker Compose, PostgreSQL, Node.js, GitHub Actions",
+      github: "https://github.com/YOUR-USERNAME/gearrent-pro",
     },
     {
       t: "Stellarion",
       d: "A web platform that makes astronomy easy to learn. Built with my team as a UCSC group project.",
       s: "React, TypeScript, Node.js, PostgreSQL, Prisma, Firebase",
       github: "https://github.com/YOUR-USERNAME/stellarion",
-    },
-    {
-      t: "GearRent Pro",
-      d: "A desktop app for managing equipment rentals, with a reservation calendar, full record management and PDF reports.",
-      s: "Java, JavaFX, iText",
-      github: "https://github.com/YOUR-USERNAME/gearrent-pro",
     },
   ];
   
