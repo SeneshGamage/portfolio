@@ -1,11 +1,17 @@
 // Skills: [icon name, label, link]. Clicking an icon opens the official site.
 export const SKILLS = [
     ["react", "React", "https://react.dev"],
+    ["nextdotjs", "Next.js", "https://nextjs.org"],
+    ["javascript", "JavaScript", "https://developer.mozilla.org/en-US/docs/Web/JavaScript"],
     ["typescript", "TypeScript", "https://www.typescriptlang.org"],
     ["nodedotjs", "Node.js", "https://nodejs.org"],
+    ["MySQL", "MySQL", "https://www.mysql.com"],
+    ["MongoDB", "MongoDB", "https://www.mongodb.com"],
     ["postgresql", "PostgreSQL", "https://www.postgresql.org"],
     ["prisma/30355d", "Prisma", "https://www.prisma.io"],
     ["docker", "Docker", "https://www.docker.com"],
+    ["kubernetes", "Kubernetes", "https://kubernetes.io"],
+    ["/icons/aws.svg", "AWS", "https://aws.amazon.com"],
     //["microsoftazure", "Azure", "https://azure.microsoft.com"],
     ["/icons/azure.svg", "Azure", "https://azure.microsoft.com"],
     ["googlecloud", "Google Cloud", "https://cloud.google.com"],
@@ -14,6 +20,7 @@ export const SKILLS = [
     ["firebase", "Firebase", "https://firebase.google.com"],
     //["openjdk/30355d", "Java", "https://www.java.com"],
     ["/icons/java.svg", "Java", "https://www.java.com"],
+    ["springboot", "Spring Boot", "https://spring.io/projects/spring-boot"],
   ];
   
   // To add a project, copy one entry and edit it.
@@ -23,7 +30,28 @@ export const SKILLS = [
       t: "AquaFlow",
       d: "End-to-end platform for the pet fish trade: catalog, stock, orders and shipment tracking, with separate secure portals for owners, suppliers and buyers.",
       s: "Next.js · TypeScript · Spring Boot · PostgreSQL · Tailwind CSS · Docker · GitHub Actions",
-      github: "https://github.com/YOUR-USERNAME/gearrent-pro",
+      status: "ongoing",
+      github: "https://github.com/SeneshGamage/AquaFlow",
+    },
+    {
+      t: "My Portfolio",
+      d: "My personal portfolio, built with Next.js. It has a scroll-drawn experience timeline, a recommendations section with approval by email, and a working contact form.",
+      s: "Next.js, React, Redis, Nodemailer, Vercel, CI/CD",
+      github: "https://github.com/SeneshGamage/portfolio",
+    },
+    {
+      t: "CulinaryApp",
+      d:"A culinary tutorial app with an AI cooking assistant, built in React Native.",
+      s: "React Native, Expo, TypeScript, React Navigation, Zustand",
+      status: "ongoing",
+      github: "https://github.com/SeneshGamage/CulinaryApp",
+    },
+    {
+      t: "Docker to Kubernetes",
+      d: "A DevOps project: containerized a Node.js app, orchestrated it with Compose and Kubernetes, and automated builds with GitHub Actions CI/CD",
+      s: "Docker, Kubernetes, Docker Compose, PostgreSQL, Node.js, GitHub Actions",
+      status: "ongoing",
+      github: "https://github.com/SeneshGamage/Docker-and-k8s",
     },
     {
       t: "Multi-cloud Incident Management",
@@ -31,16 +59,10 @@ export const SKILLS = [
       s: "Azure, GCP, Prometheus, ServiceNow, Twilio",
     },
     {
-      t: "Docker to Kubernetes",
-      d: "A DevOps project: containerized a Node.js app, orchestrated it with Compose and Kubernetes, and automated builds with GitHub Actions CI/CD",
-      s: "Docker, Kubernetes, Docker Compose, PostgreSQL, Node.js, GitHub Actions",
-      github: "https://github.com/YOUR-USERNAME/gearrent-pro",
-    },
-    {
       t: "Stellarion",
       d: "A web platform that makes astronomy easy to learn. Built with my team as a UCSC group project.",
       s: "React, TypeScript, Node.js, PostgreSQL, Prisma, Firebase",
-      github: "https://github.com/YOUR-USERNAME/stellarion",
+      github: "https://github.com/SeneshGamage/stellarion",
     },
   ];
   

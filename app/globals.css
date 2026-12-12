@@ -251,3 +251,8 @@ select option{color:var(--text);font-size:1rem}
   .privacy-content img{width:200px}
 }
 @media (prefers-reduced-motion:reduce){.privacy-content img{display:none}}
+
+.ongoing{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:14px;padding:4px 12px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.15rem;text-transform:uppercase}
+.ongoing i{display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+@media (max-width:820px){.ongoing{align-self:center}}
