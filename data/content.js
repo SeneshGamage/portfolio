@@ -9,6 +9,7 @@ export const SKILLS = [
     ["MongoDB", "MongoDB", "https://www.mongodb.com"],
     ["postgresql", "PostgreSQL", "https://www.postgresql.org"],
     ["prisma/30355d", "Prisma", "https://www.prisma.io"],
+    ["linux", "Linux", "https://www.linux.org"],
     ["docker", "Docker", "https://www.docker.com"],
     ["kubernetes", "Kubernetes", "https://kubernetes.io"],
     ["/icons/aws.svg", "AWS", "https://aws.amazon.com"],
