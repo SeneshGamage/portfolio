@@ -55,11 +55,14 @@ export default async function Home() {
 
       <div className="wrap">
         <section id="work">
-          <h2>Things I worked on</h2>
+          <h2>Things I worked (/working) on</h2>
           <div className="cards">
             {PROJECTS.map((p) => (
               <Reveal key={p.t}>
                 <article className="card">
+                  {p.status === "ongoing" && (
+                    <span className="ongoing"><i aria-hidden="true" />Ongoing</span>
+                  )}
                   <h3>{p.t}</h3>
                   <p>{p.d}</p>
                   {p.r && <div className="result">{p.r}</div>}
@@ -95,7 +98,7 @@ export default async function Home() {
             <ReferralCarousel items={list} />
           )}
           <div className="actions">
-          <a className="btn" href="/recommend">Recommend Me</a>
+            <a className="btn" href="/recommend">Recommend Me</a>
           </div>
         </div>
       </section>
