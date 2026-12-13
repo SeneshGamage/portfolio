@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import BackToTop from "../components/BackToTop";
 import { GitHubIcon, LinkedInIcon, FacebookIcon } from "../components/Icons";
 import LoadingScreen from "../components/LoadingScreen";
+import { Analytics } from "@vercel/analytics/next";
 
 const font = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "700"] });
 export const metadata = {
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
             Rebuilt from scratch in Next.js, with a new tech stack, a a recommendations section and my own touches.
           </p>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
