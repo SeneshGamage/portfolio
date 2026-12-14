@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { checkLogin } from "../../lib/auth";
 import { createSession, destroySession, requireAdmin } from "../../lib/session";
 import { updateReferral, deleteReferral } from "../../lib/store";
+import { runModeration } from "../../lib/moderation";
 
 export async function login(_prev, formData) {
   const h = await headers();
@@ -45,5 +46,10 @@ export async function reject(formData) {
 export async function remove(formData) {
   await requireAdmin();
   await deleteReferral(String(formData.get("id")));
+  refresh();
+}
+export async function runCheckNow(formData) {
+  await requireAdmin();
+  try { await runModeration(String(formData.get("id")), { force: true }); } catch {}
   refresh();
 }

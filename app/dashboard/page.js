@@ -1,6 +1,7 @@
 import { requireAdmin } from "../../lib/session";
 import { listReferrals } from "../../lib/store";
 import { logout, approve, reject, unpublish, remove } from "./actions";
+import { runCheckNow } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,10 @@ function Card({ r, children }) {
         <span>{r.designation}, {r.company}{r.relationship ? ` · ${r.relationship}` : ""}{r.at ? ` · ${new Date(r.at).toLocaleDateString("en-GB")}` : ""}</span>
       </div>
       <p>&ldquo;{r.comment}&rdquo;</p>
+        {r.moderation && <p className="dmod">AI check: <b>{r.moderation.decision}</b> ({r.moderation.stage}). {r.moderation.reason}</p>}
+        {!r.approved && !r.rejected && !r.moderation && r.decideAt && (
+          <p className="dmod">Automatic check at {new Date(r.decideAt).toLocaleString("en-GB", { timeZone: "Asia/Colombo" })}</p>
+        )}
       <div className="dact">{children}</div>
     </article>
   );
@@ -46,6 +51,7 @@ export default async function Dashboard() {
           <Card key={r.id} r={r}>
             <Btn action={approve} id={r.id} label="Approve" kind="ok" />
             <Btn action={reject} id={r.id} label="Reject" kind="bad" />
+            <Btn action={runCheckNow} id={r.id} label="Run AI check now" />
           </Card>
         ))}
 

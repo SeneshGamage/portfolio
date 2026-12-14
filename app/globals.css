@@ -275,3 +275,4 @@ form button.dbtn.ok:hover:not(:disabled){background:var(--accent);box-shadow:ins
 form button.dbtn.bad{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 form button.dbtn.bad:hover:not(:disabled){background:var(--accent);color:#fff}
 .login{max-width:460px}
+.dmod{font-size:.85rem;color:var(--muted);margin-bottom:12px}
