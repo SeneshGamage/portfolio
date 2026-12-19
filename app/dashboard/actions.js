@@ -1,11 +1,8 @@
 "use server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { checkLogin } from "../../lib/auth";
-import { createSession, destroySession, requireAdmin } from "../../lib/session";
-import { updateReferral, deleteReferral } from "../../lib/store";
-import { runModeration } from "../../lib/moderation";
+import { createSession, destroySession } from "../../lib/session";
 
 export async function login(_prev, formData) {
   const h = await headers();
@@ -24,32 +21,4 @@ export async function login(_prev, formData) {
 export async function logout() {
   await destroySession();
   redirect("/dashboard/login");
-}
-
-const refresh = () => { revalidatePath("/"); revalidatePath("/dashboard"); };
-
-export async function approve(formData) {
-  await requireAdmin();
-  await updateReferral(String(formData.get("id")), { approved: true, rejected: false });
-  refresh();
-}
-export async function unpublish(formData) {
-  await requireAdmin();
-  await updateReferral(String(formData.get("id")), { approved: false, rejected: false });
-  refresh();
-}
-export async function reject(formData) {
-  await requireAdmin();
-  await updateReferral(String(formData.get("id")), { approved: false, rejected: true });
-  refresh();
-}
-export async function remove(formData) {
-  await requireAdmin();
-  await deleteReferral(String(formData.get("id")));
-  refresh();
-}
-export async function runCheckNow(formData) {
-  await requireAdmin();
-  try { await runModeration(String(formData.get("id")), { force: true }); } catch {}
-  refresh();
 }
