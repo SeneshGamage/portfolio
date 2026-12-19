@@ -1,25 +1,11 @@
 import Experience from "../components/Experience";
 import ContactForm from "../components/ContactForm";
-import ReferralCarousel from "../components/ReferralCarousel";
 import Reveal from "../components/Reveal";
 import Photo from "../components/Photo";
 import { GitHubIcon } from "../components/Icons";
-import { listReferrals } from "../lib/store";
 import { SKILLS, PROJECTS } from "../data/content";
 
-export const revalidate = 60;
-
-async function getReferrals() {
-  try {
-    const all = await listReferrals();
-    return all.filter((r) => r.approved);
-  } catch {
-    return [];
-  }
-}
-
-export default async function Home() {
-  const list = await getReferrals();
+export default function Home() {
   return (
     <main className="home">
       <div className="wrap">
@@ -87,20 +73,6 @@ export default async function Home() {
       <section id="experience" className="grid-full">
         <h2 className="sr">Experience</h2>
         <Experience />
-      </section>
-
-      <section id="recommendations" className="glass-sec">
-        <div className="wrap">
-          <h2>Recommendations</h2>
-          {list.length === 0 ? (
-            <p className="empty">Kind words from people I've worked with will appear here.</p>
-          ) : (
-            <ReferralCarousel items={list} />
-          )}
-          <div className="actions">
-            <a className="btn" href="/recommend">Recommend Me</a>
-          </div>
-        </div>
       </section>
 
       <div className="wrap">

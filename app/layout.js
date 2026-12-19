@@ -10,16 +10,15 @@ const font = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "700"] })
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: "Senesh Gamage | Portfolio",
-  description: "Portfolio of Senesh Gamage, computer science undergraduate and cloud and full stack engineer.",
+  description: "Portfolio of Senesh Gamage, computer science graduate and cloud and full stack engineer.",
   openGraph: {
     title: "Senesh Gamage | Portfolio",
-    description: "Cloud and full stack engineer. See my projects, experience and recommendations.",
+    description: "Cloud and full stack engineer. See my projects and experience.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
 };
 
-// Replace YOUR-USERNAME with your real handles.
 const GH = "https://github.com/SeneshGamage";
 const LI = "https://www.linkedin.com/in/seneshgamage2000";
 const FB = "https://web.facebook.com/senesh.gamage.562";
@@ -28,8 +27,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body id="top" className={font.className}>
-      <LoadingScreen />
-      <noscript><style>{".ls{display:none}"}</style></noscript>
+        <LoadingScreen />
+        <noscript><style>{".ls{display:none}"}</style></noscript>
         <Header />
         <div className="rail" aria-label="Social links">
           <a href={FB} aria-label="Facebook"><FacebookIcon size={22} /></a>
@@ -49,7 +48,7 @@ export default function RootLayout({ children }) {
           <p>&copy; 2026 Senesh Gamage. All rights reserved.</p>
           <p className="credit">
             Design inspired by <a href="https://www.tim-gesemann.dev" target="_blank" rel="noopener noreferrer">Tim Gesemann’s portfolio</a>.
-            Rebuilt from scratch in Next.js, with a new tech stack, a a recommendations section and my own touches.
+            Rebuilt from scratch in Next.js, with a new tech stack and my own touches.
           </p>
         </footer>
         <Analytics />
