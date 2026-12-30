@@ -14,7 +14,7 @@ export default function Home() {
             <div className="hi">Hi! <span aria-hidden="true">✌🏼</span></div>
             <div className="name">my name is <b>Senesh Gamage</b></div>
             <div className="tag">I build reliable cloud and web software.</div>
-            <p className="bio">I'm a computer science graduate at UCSC and a software engineer with hands-on experience at Choreo Labs (formerly WSO2). I enjoy full stack development, cloud and DevOps, and turning ideas into working products.</p>
+            <p className="bio">I'm a computer science graduate at UCSC and a software engineering intern with hands-on experience at Choreo Labs (formerly WSO2). I enjoy full stack development, cloud and DevOps, and turning ideas into working products.</p>
             <div className="actions">
               <a className="btn" href="#contact">GET IN TOUCH</a>
               <a className="btn ghost" href="/Senesh_Gamage_SE.pdf" download="Senesh-Gamage-CV.pdf">DOWNLOAD CV</a>
